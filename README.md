@@ -95,22 +95,23 @@ pip install -r requirements.txt
 
 ## Usage
 
-The program uses a fixed network interface name in `network_sniffer.py`. Find the
-interfaces available on your Linux system with:
+Find the network interfaces available on your Linux system with:
 
 ```bash
 ip link
 ```
 
-Choose the interface you want to capture from, then replace both occurrences of
-`ens33` in `network_sniffer.py` with that interface name: the interface shown in
-the program header and the `iface` value passed to `sniff()`.
+Choose the interface you want to capture from and pass its name with
+`--interface`:
 
 Run the sniffer with:
 
 ```bash
-sudo python3 network_sniffer.py
+sudo python3 network_sniffer.py --interface eth0
 ```
+
+Replace `eth0` with the name of the interface you want to monitor. The
+`--interface` option is required.
 
 ## Example Output
 

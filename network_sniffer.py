@@ -1,6 +1,16 @@
+import argparse
+
 from scapy.all import sniff, Ether, IP, TCP, UDP, Raw, DNS, DNSQR
 from scapy.layers.inet import IP_PROTOS
 from datetime import datetime
+
+parser = argparse.ArgumentParser(description="Capture and analyze network packets.")
+parser.add_argument(
+    "--interface",
+    required=True,
+    help="network interface to capture packets from",
+)
+args = parser.parse_args()
 
 packet_count = 0
 tcp_count = 0
@@ -96,7 +106,7 @@ def process_packet(packet):
 print("=" * 60)
 print("             CODEALPHA NETWORK SNIFFER")
 print("=" * 60)
-print("Interface : ens33")
+print(f"Interface : {args.interface}")
 print("Status    : Capturing packets...")
 print("Press Ctrl+C to stop.")
 print("=" * 60)
@@ -104,7 +114,7 @@ print("=" * 60)
 
 # Capture packets
 sniff(
-    iface="ens33",
+    iface=args.interface,
     prn=process_packet,
     count=20,
     store=False
