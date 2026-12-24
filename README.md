@@ -95,13 +95,22 @@ pip install -r requirements.txt
 
 ## Usage
 
+The program uses a fixed network interface name in `network_sniffer.py`. Find the
+interfaces available on your Linux system with:
+
+```bash
+ip link
+```
+
+Choose the interface you want to capture from, then replace both occurrences of
+`ens33` in `network_sniffer.py` with that interface name: the interface shown in
+the program header and the `iface` value passed to `sniff()`.
+
 Run the sniffer with:
 
 ```bash
 sudo python3 network_sniffer.py
 ```
-
-The program currently captures traffic from the `ens33` network interface.
 
 ## Example Output
 
